@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Manual entidad-relación producto Funerario Segven</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual del Producto - Seguro Funerario</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #27ae60;
+            --warning-color: #e74c3c;
+            --light-bg: #f8f9fa;
+            --border-color: #dee2e6;
+            --text-color: #333;
+            --text-light: #6c757d;
+            --diagram-bg: #ffffff;
+            --entity-color: #3498db;
+            --relationship-color: #e74c3c;
+            --attribute-color: #27ae60;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f5f5f5;
+        }
+
+        /* Navegación lateral */
+        .wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 300px;
+            background: var(--primary-color);
+            color: white;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            padding: 2rem 1rem;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.3);
+            border-radius: 4px;
+        }
+
+        .sidebar-header {
+            text-align: center;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .sidebar-header p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 0.6rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-link:hover {
+            background: rgba(52, 152, 219, 0.3);
+            border-left-color: var(--secondary-color);
+            padding-left: 1.5rem;
+        }
+
+        .nav-link.active {
+            background: var(--secondary-color);
+            border-left-color: white;
+            font-weight: 500;
+        }
+
+        .nav-submenu {
+            list-style: none;
+            margin-left: 1rem;
+            margin-top: 0.3rem;
+        }
+
+        .nav-submenu .nav-link {
+            font-size: 0.85rem;
+            padding: 0.4rem 1rem;
+        }
+
+        /* Contenido principal */
+        .main-content {
+            flex: 1;
+            margin-left: 300px;
+            padding: 2rem;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        /* Secciones */
+        .section {
+            margin-bottom: 3rem;
+            scroll-margin-top: 2rem;
+        }
+
+        .section h1 {
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        .section h2 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin: 2rem 0 1rem;
+        }
+
+        .section h3 {
+            color: var(--primary-color);
+            font-size: 1.4rem;
+            margin: 1.5rem 0 1rem;
+        }
+
+        .section h4 {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            margin: 1.2rem 0 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Diagramas */
+        .diagram-container {
+            background: var(--diagram-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+
+        .diagram-title {
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        /* Diagrama de Flujo SVG */
+        .flowchart-svg {
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .flowchart-svg .process-box {
+            fill: var(--light-bg);
+            stroke: var(--primary-color);
+            stroke-width: 2;
+            rx: 5;
+            ry: 5;
+        }
+
+        .flowchart-svg .decision-box {
+            fill: var(--light-bg);
+            stroke: var(--warning-color);
+            stroke-width: 2;
+        }
+
+        .flowchart-svg .arrow {
+            stroke: var(--text-light);
+            stroke-width: 2;
+            marker-end: url(#arrowhead);
+        }
+
+        .flowchart-svg text {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 12px;
+            fill: var(--text-color);
+        }
+
+        /* Diagrama ER */
+        .er-diagram {
+            font-family: 'Courier New', monospace;
+            line-height: 1.8;
+        }
+
+        .er-entity {
+            color: var(--entity-color);
+            font-weight: bold;
+        }
+
+        .er-relationship {
+            color: var(--relationship-color);
+            font-weight: bold;
+        }
+
+        .er-attribute {
+            color: var(--attribute-color);
+        }
+
+        .er-table {
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            margin: 1rem;
+            display: inline-block;
+            min-width: 200px;
+        }
+
+        .er-table-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.5rem;
+            font-weight: bold;
+            border-radius: 6px 6px 0 0;
+        }
+
+        .er-table-body {
+            padding: 0.5rem;
+        }
+
+        .er-table-row {
+            padding: 0.2rem 0;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .er-table-row:last-child {
+            border-bottom: none;
+        }
+
+        .er-key {
+            color: var(--warning-color);
+            font-weight: bold;
+        }
+
+        .er-connector {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1rem 0;
+            color: var(--relationship-color);
+        }
+
+        /* Grid para diagramas ER */
+        .er-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .er-card {
+            background: var(--light-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .er-card h4 {
+            color: var(--entity-color);
+            margin-top: 0;
+            border-bottom: 2px solid var(--entity-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .er-relationship-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0.5rem 0;
+            color: var(--relationship-color);
+            font-weight: bold;
+        }
+
+        /* Tablas */
+        .table-responsive {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            padding: 1rem;
+            text-align: left;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        tr:nth-child(even) {
+            background: var(--light-bg);
+        }
+
+        tr:hover {
+            background: rgba(52, 152, 219, 0.1);
+        }
+
+        /* Código SQL */
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .code-block .keyword {
+            color: #66d9ef;
+        }
+
+        .code-block .string {
+            color: #e6db74;
+        }
+
+        .code-block .comment {
+            color: #75715e;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .copy-btn:hover {
+            background: var(--secondary-color);
+        }
+
+        /* Cards y boxes */
+        .info-box {
+            background: var(--light-bg);
+            border-left: 4px solid var(--secondary-color);
+            padding: 1.2rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1.2rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .success-box {
+            background: #d4edda;
+            border-left: 4px solid var(--accent-color);
+            padding: 1.2rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* Grid para outputs */
+        .output-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .output-item {
+            background: var(--light-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .output-item label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 0.3rem;
+        }
+
+        .output-item .value {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            font-family: monospace;
+        }
+
+        /* Listas */
+        ul, ol {
+            margin: 1rem 0 1rem 2rem;
+        }
+
+        li {
+            margin-bottom: 0.3rem;
+        }
+
+        /* Checklist */
+        .checklist {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .checklist li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .checklist li::before {
+            content: "☐";
+            font-size: 1.2rem;
+            margin-right: 0.8rem;
+            color: var(--secondary-color);
+        }
+
+        .checklist.checked li::before {
+            content: "☑";
+            color: var(--accent-color);
+        }
+
+        /* Índice superior móvil */
+        .mobile-index-toggle {
+            display: none;
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 1100;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.2rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .wrapper {
+                flex-direction: column;
+            }
+
+            .mobile-index-toggle {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: fixed;
+                left: -100%;
+                top: 0;
+                transition: left 0.3s ease;
+                z-index: 1050;
+            }
+
+            .sidebar.active {
+                left: 0;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 1rem;
+                padding-top: 4rem;
+            }
+
+            .section h1 {
+                font-size: 1.8rem;
+            }
+
+            .section h2 {
+                font-size: 1.5rem;
+            }
+
+            .section h3 {
+                font-size: 1.2rem;
+            }
+
+            .output-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .er-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .sidebar, .mobile-index-toggle {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 0.5in;
+            }
+
+            a {
+                text-decoration: none;
+                color: black;
+            }
+
+            .page-break {
+                page-break-before: always;
+            }
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-primary {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .badge-success {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .badge-warning {
+            background: #ffc107;
+            color: #333;
+        }
+
+        /* Enlaces rápidos */
+        .quick-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .quick-link {
+            background: var(--light-bg);
+            color: var(--primary-color);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+        }
+
+        .quick-link:hover {
+            background: var(--secondary-color);
+            color: white;
+            border-color: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+    <button class="mobile-index-toggle" onclick="toggleSidebar()">☰ Índice</button>
+
+    <div class="wrapper">
+        <!-- Sidebar - Índice navegable -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>Manual del Producto</h2>
+                <p>Seguro Funerario<br>Versión 1.0 - Feb 2026</p>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#introduccion" class="nav-link" onclick="closeSidebar()">1. Introducción</a>
+                    <ul class="nav-submenu">
+                        <li><a href="#objetivo" class="nav-link" onclick="closeSidebar()">1.1 Objetivo</a></li>
+                        <li><a href="#alcance" class="nav-link" onclick="closeSidebar()">1.2 Alcance</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a href="#caracteristicas" class="nav-link" onclick="closeSidebar()">2. Características</a>
+                    <ul class="nav-submenu">
+                        <li><a href="#planes" class="nav-link" onclick="closeSidebar()">2.1 Planes</a></li>
+                        <li><a href="#tipos-poliza" class="nav-link" onclick="closeSidebar()">2.2 Tipos de Póliza</a></li>
+                        <li><a href="#servicios" class="nav-link" onclick="closeSidebar()">2.3 Servicios</a></li>
+                        <li><a href="#proveedores" class="nav-link" onclick="closeSidebar()">2.4 Proveedores</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a href="#estructura" class="nav-link" onclick="closeSidebar()">3. Estructura</a>
+                    <ul class="nav-submenu">
+                        <li><a href="#secciones" class="nav-link" onclick="closeSidebar()">3.1 Secciones</a></li>
+                        <li><a href="#datos-asegurado" class="nav-link" onclick="closeSidebar()">3.2 Datos Asegurado</a></li>
+                        <li><a href="#datos-riesgo" class="nav-link" onclick="closeSidebar()">3.3 Datos Riesgo</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a href="#flujo-datos" class="nav-link" onclick="closeSidebar()">4. Flujo de Datos</a>
+                    <ul class="nav-submenu">
+                        <li><a href="#mapeo" class="nav-link" onclick="closeSidebar()">4.1 Mapeo</a></li>
+                        <li><a href="#outputs-servicios" class="nav-link" onclick="closeSidebar()">4.2 Outputs Servicios</a></li>
+                        <li><a href="#outputs-default" class="nav-link" onclick="closeSidebar()">4.3 Outputs por Defecto</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a href="#diagramas" class="nav-link" onclick="closeSidebar()">📊 Diagramas</a>
+                    <ul class="nav-submenu">
+                        <li><a href="#diagrama-flujo" class="nav-link" onclick="closeSidebar()">Diagrama de Flujo</a></li>
+                        <li><a href="#diagrama-er" class="nav-link" onclick="closeSidebar()">Diagrama Entidad-Relación</a></li>
+                        <li><a href="#diagrama-er-detallado" class="nav-link" onclick="closeSidebar()">ER Detallado</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a href="#configuracion" class="nav-link" onclick="closeSidebar()">5. Configuración</a>
+                    <ul class="nav-submenu">
+                        <li><a href="#tablas" class="nav-link" onclick="closeSidebar()">5.1 Tablas</a></li>
+                        <li><a href="#ejemplo-sql" class="nav-link" onclick="closeSidebar()">5.2 Ejemplo SQL</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a href="#validaciones" class="nav-link" onclick="closeSidebar()">6. Validaciones</a>
+                    <ul class="nav-submenu">
+                        <li><a href="#validaciones-cruzadas" class="nav-link" onclick="closeSidebar()">6.1 Cruzadas</a></li>
+                        <li><a href="#validaciones-edad" class="nav-link" onclick="closeSidebar()">6.2 Edad</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a href="#calculo-primas" class="nav-link" onclick="closeSidebar()">7. Cálculo Primas</a>
+                    <ul class="nav-submenu">
+                        <li><a href="#formulas" class="nav-link" onclick="closeSidebar()">7.1 Fórmulas</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a href="#integracion" class="nav-link" onclick="closeSidebar()">8. Integración SIRWEB</a>
+                    <ul class="nav-submenu">
+                        <li><a href="#tablas-sirweb" class="nav-link" onclick="closeSidebar()">8.1 Tablas</a></li>
+                        <li><a href="#insercion" class="nav-link" onclick="closeSidebar()">8.2 Inserción</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a href="#proceso" class="nav-link" onclick="closeSidebar()">9. Proceso</a></li>
+                <li class="nav-item"><a href="#anexos" class="nav-link" onclick="closeSidebar()">10. Anexos</a>
+                    <ul class="nav-submenu">
+                        <li><a href="#codigos-servicios" class="nav-link" onclick="closeSidebar()">A. Códigos</a></li>
+                        <li><a href="#valores-default" class="nav-link" onclick="closeSidebar()">B. Valores por Defecto</a></li>
+                        <li><a href="#errores" class="nav-link" onclick="closeSidebar()">C. Errores</a></li>
+                        <li><a href="#checklist" class="nav-link" onclick="closeSidebar()">D. Checklist</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Contenido principal -->
+        <div class="main-content">
+            <!-- Enlaces rápidos -->
+            <div class="quick-links">
+                <a href="#introduccion" class="quick-link">📘 Introducción</a>
+                <a href="#caracteristicas" class="quick-link">⚙️ Características</a>
+                <a href="#estructura" class="quick-link">📋 Estructura</a>
+                <a href="#flujo-datos" class="quick-link">🔄 Inputs/Outputs</a>
+                <a href="#diagramas" class="quick-link">📊 Diagramas</a>
+                <a href="#configuracion" class="quick-link">🔧 Configuración</a>
+                <a href="#validaciones" class="quick-link">✅ Validaciones</a>
+                <a href="#calculo-primas" class="quick-link">💰 Cálculo Primas</a>
+                <a href="#integracion" class="quick-link">🔌 Integración</a>
+                <a href="#anexos" class="quick-link">📎 Anexos</a>
+            </div>
+
+            <!-- INTRODUCCIÓN -->
+            <section id="introduccion" class="section">
+                <h1>1. INTRODUCCIÓN</h1>
+
+                <div id="objetivo">
+                    <h2>1.1 Objetivo del Manual</h2>
+                    <p>Este documento describe el funcionamiento del producto <strong>"Seguro Funerario con Coberturas Médicas"</strong> diseñado para ser comercializado a través de una plataforma web que se integra con el sistema <strong>SIRWEB</strong>. El manual está dirigido a:</p>
+                    <ul>
+                        <li>Configuradores del producto en SIRWEB</li>
+                        <li>Desarrolladores web que implementarán la interfaz</li>
+                        <li>Analistas de negocio que validarán los procesos</li>
+                    </ul>
+                </div>
+
+                <div id="alcance">
+                    <h2>1.2 Alcance del Producto</h2>
+                    <p>El producto combina:</p>
+                    <ul>
+                        <li><strong>Cobertura funeraria básica</strong> con sumas aseguradas según plan</li>
+                        <li><strong>Servicios médicos adicionales</strong> con múltiples opciones de configuración</li>
+                        <li><strong>Sistema de proveedores médicos</strong> predefinidos</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- CARACTERÍSTICAS -->
+            <section id="caracteristicas" class="section">
+                <h1>2. CARACTERÍSTICAS DEL PRODUCTO</h1>
+
+                <div id="planes">
+                    <h2>2.1 Planes de Cobertura Funeraria</h2>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Plan</th>
+                                    <th>Suma Asegurada</th>
+                                    <th>Características</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Plan Plata</strong></td>
+                                    <td>$1,000</td>
+                                    <td>Cobertura básica de gastos funerarios</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Plan Platinum</strong></td>
+                                    <td>$2,000</td>
+                                    <td>Cobertura intermedia con beneficios adicionales</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Plan Diamante</strong></td>
+                                    <td>$3,000</td>
+                                    <td>Cobertura completa con máximos beneficios</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="tipos-poliza">
+                    <h2>2.2 Tipos de Póliza</h2>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tipo</th>
+                                    <th>Descripción</th>
+                                    <th>Restricciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Solo Titular</strong></td>
+                                    <td>Cobertura única para el asegurado principal</td>
+                                    <td><span class="badge badge-success">Permite Servicio Integral de Salud</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Familiar</strong></td>
+                                    <td>Titular, padres, cónyuge (hasta 74 años) e hijos (hasta 25 años)</td>
+                                    <td><span class="badge badge-warning">NO permite Servicio Integral de Salud</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="servicios">
+                    <h2>2.3 Servicios Médicos Disponibles</h2>
+                    <div class="info-box">
+                        <h4>Servicios del Plan Integral (6):</h4>
+                        <ol>
+                            <li>Oftalmología</li>
+                            <li>Dermatología</li>
+                            <li>Odontología</li>
+                            <li>Nutrición</li>
+                            <li>Psicología</li>
+                            <li>Fisioterapia</li>
+                        </ol>
+                    </div>
+
+                    <div class="info-box">
+                        <h4>Servicios Adicionales (8):</h4>
+                        <ol>
+                            <li>Urología</li>
+                            <li>Gastroenterología</li>
+                            <li>Medicina General</li>
+                            <li>Pediatría</li>
+                            <li>Atención Médica a Domicilio</li>
+                            <li>AMD + Farmahogar</li>
+                            <li>Farmacia</li>
+                            <li>Atención Médica Primaria</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div id="proveedores">
+                    <h2>2.4 Proveedores Médicos</h2>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Nombre</th>
+                                    <th>Tipo</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>1</strong></td><td>Casonita</td><td>Médico general</td></tr>
+                                <tr><td><strong>2</strong></td><td>Segven</td><td>Especialidades</td></tr>
+                                <tr><td><strong>3</strong></td><td>Urgent Care</td><td>Emergencias</td></tr>
+                                <tr><td><strong>4</strong></td><td>Mobilab</td><td>Laboratorios</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ESTRUCTURA DE LA COTIZACIÓN -->
+            <section id="estructura" class="section">
+                <h1>3. ESTRUCTURA DE LA COTIZACIÓN</h1>
+
+                <div id="secciones">
+                    <h2>3.1 Secciones del Formulario</h2>
+                    <ol>
+                        <li><strong>Datos de la Compañía</strong> - Sólo lectura: Compañía aseguradora, sucursal, asesor</li>
+                        <li><strong>Datos del Solicitante</strong> - Documento de identidad, Nombre/Razón Social</li>
+                        <li><strong>Datos del Producto</strong> - Canal de venta, Ramo, Producto específico</li>
+                        <li><strong>Período de Seguro</strong> - Vigencia anual, Fechas de cobertura</li>
+                        <li><strong>Datos del Asegurado</strong> - <span class="badge badge-primary">INPUTS</span> Datos personales</li>
+                        <li><strong>Datos del Riesgo</strong> - <span class="badge badge-primary">INPUTS PRINCIPALES</span> Sponsor, Tipo Póliza, Plan Asegurado</li>
+                        <li><strong>Coberturas de Servicios</strong> - <span class="badge badge-primary">INPUTS</span> Selección de servicios y proveedores</li>
+                        <li><strong>Datos Ocultos</strong> - <span class="badge badge-success">OUTPUTS</span> Valores transformados para consumo web</li>
+                    </ol>
+                </div>
+
+                <div id="datos-asegurado">
+                    <h2>3.2 Detalle de Datos del Asegurado</h2>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr><th>Campo</th><th>Descripción</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Tipo y número de documento</td><td>Identificación del asegurado</td></tr>
+                                <tr><td>Nombres y apellidos</td><td>Nombre completo</td></tr>
+                                <tr><td>Sexo</td><td>Masculino/Femenino</td></tr>
+                                <tr><td>Fecha de nacimiento</td><td>Formato DD-MM-AAAA</td></tr>
+                                <tr><td>Estado civil</td><td>Soltero, Casado, etc.</td></tr>
+                                <tr><td>Parentesco</td><td>Titular, Cónyuge, Hijo, Padre, Madre</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="datos-riesgo">
+                    <h2>3.3 Detalle de Datos del Riesgo</h2>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr><th>Campo</th><th>Opciones</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Sponsor</td><td>No aplica / Ridery / Jac / Dipromulca</td></tr>
+                                <tr><td>Emisor</td><td>Siempre "No aplica"</td></tr>
+                                <tr><td>Tipo de Póliza</td><td>Solo Titular / Familiar</td></tr>
+                                <tr><td>Plan Asegurado</td><td>Plata / Platinum / Diamante</td></tr>
+                                <tr><td>Plan de Servicios</td><td>Integral / Escoger mi Servicio</td></tr>
+                                <tr><td>Asistencia Médica</td><td>Sí / No</td></tr>
+                                <tr><td>Pago de Prima</td><td>A titular / Por grupo</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FLUJO DE DATOS -->
+            <section id="flujo-datos" class="section">
+                <h1>4. FLUJO DE DATOS: INPUTS Y OUTPUTS</h1>
+
+                <div id="mapeo">
+                    <h2>4.1 Mapeo de Transformaciones</h2>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Input Campo</th>
+                                    <th>Valor Input</th>
+                                    <th>Output Campo</th>
+                                    <th>Valor Output</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Tipo de Póliza</td><td>Solo Titular</td><td>OUT_TIPO_POLIZA</td><td><strong>1</strong></td></tr>
+                                <tr><td></td><td>Familiar</td><td></td><td><strong>2</strong></td></tr>
+                                <tr><td>Plan Asegurado</td><td>Plan Plata</td><td>OUT_PLAN_ASEGURADO</td><td><strong>1</strong></td></tr>
+                                <tr><td></td><td>Plan Platinum</td><td></td><td><strong>2</strong></td></tr>
+                                <tr><td></td><td>Plan Diamante</td><td></td><td><strong>3</strong></td></tr>
+                                <tr><td>Plan de Servicios</td><td>Integral</td><td>OUT_PLAN_SERVICIOS</td><td><strong>1</strong></td></tr>
+                                <tr><td></td><td>Escoger mi Servicio</td><td></td><td><strong>2</strong></td></tr>
+                                <tr><td>Asistencia Médica</td><td>Sí</td><td>OUT_ASISTENCIA_MEDICA</td><td><strong>1</strong></td></tr>
+                                <tr><td></td><td>No</td><td></td><td><strong>0</strong></td></tr>
+                                <tr><td>Pago de Prima</td><td>A titular</td><td>OUT_PAGO_PRIMA</td><td><strong>1</strong></td></tr>
+                                <tr><td></td><td>Por grupo</td><td></td><td><strong>2</strong></td></tr>
+                                <tr><td>Proveedores</td><td>Casonita</td><td>OUT_PROVEEDOR_*</td><td><strong>1</strong></td></tr>
+                                <tr><td></td><td>Segven</td><td></td><td><strong>2</strong></td></tr>
+                                <tr><td></td><td>Urgent Care</td><td></td><td><strong>3</strong></td></tr>
+                                <tr><td></td><td>Mobilab</td><td></td><td><strong>4</strong></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="outputs-servicios">
+                    <h2>4.2 Outputs por Servicio</h2>
+                    <p>Cada servicio médico genera dos outputs:</p>
+                    <ul>
+                        <li><code>OUT_SERV_[CODIGO]</code>: <strong>1</strong> si está contratado, <strong>0</strong> si no</li>
+                        <li><code>OUT_SERV_[CODIGO]_PROV</code>: Código del proveedor seleccionado (1-4)</li>
+                    </ul>
+                </div>
+
+                <div id="outputs-default">
+                    <h2>4.3 Outputs por Defecto</h2>
+                    <div class="output-grid">
+                        <div class="output-item"><label>OUT_MONEDA</label><div class="value">USD</div></div>
+                        <div class="output-item"><label>OUT_CANAL_NEGOCIOS</label><div class="value">Habilitadores</div></div>
+                        <div class="output-item"><label>OUT_PLAZOS_ESPERA</label><div class="value">SI</div></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DIAGRAMAS -->
+            <section id="diagramas" class="section">
+                <h1>📊 DIAGRAMAS DEL SISTEMA</h1>
+
+                <div id="diagrama-flujo">
+                    <h2>Diagrama de Flujo del Proceso</h2>
+                    <div class="diagram-container">
+                        <div class="diagram-title">Flujo de Cotización Web → SIRWEB</div>
+                        
+                        <!-- Diagrama de flujo en SVG -->
+                        <svg class="flowchart-svg" viewBox="0 0 600 500" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Definir flecha -->
+                            <defs>
+                                <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+                                    <polygon points="0 0, 10 5, 0 10" fill="#666" />
+                                </marker>
+                            </defs>
+
+                            <!-- Inicio -->
+                            <rect x="250" y="20" width="100" height="40" rx="20" ry="20" fill="#f8f9fa" stroke="#2c3e50" stroke-width="2" />
+                            <text x="300" y="45" text-anchor="middle" fill="#333" font-size="12">INICIO</text>
+
+                            <!-- Paso 1 -->
+                            <rect x="230" y="80" width="140" height="50" rx="5" ry="5" fill="#f8f9fa" stroke="#3498db" stroke-width="2" />
+                            <text x="300" y="110" text-anchor="middle" fill="#333" font-size="11">1. Usuario accede a web</text>
+                            
+                            <!-- Flecha 1-2 -->
+                            <line x1="300" y1="130" x2="300" y2="150" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)" />
+
+                            <!-- Paso 2 -->
+                            <rect x="210" y="150" width="180" height="60" rx="5" ry="5" fill="#f8f9fa" stroke="#3498db" stroke-width="2" />
+                            <text x="300" y="175" text-anchor="middle" fill="#333" font-size="11">2. Carga parámetros desde</text>
+                            <text x="300" y="195" text-anchor="middle" fill="#333" font-size="11" font-weight="bold">SIRWEB</text>
+
+                            <!-- Flecha 2-3 -->
+                            <line x1="300" y1="210" x2="300" y2="230" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)" />
+
+                            <!-- Paso 3 -->
+                            <rect x="190" y="230" width="220" height="70" rx="5" ry="5" fill="#f8f9fa" stroke="#3498db" stroke-width="2" />
+                            <text x="300" y="255" text-anchor="middle" fill="#333" font-size="11">3. Ingreso de datos:</text>
+                            <text x="300" y="275" text-anchor="middle" fill="#333" font-size="11">Asegurado, Riesgo,</text>
+                            <text x="300" y="295" text-anchor="middle" fill="#333" font-size="11">Servicios, Proveedores</text>
+
+                            <!-- Decisión -->
+                            <polygon points="300,320 340,345 300,370 260,345" fill="#f8f9fa" stroke="#e74c3c" stroke-width="2" />
+                            <text x="300" y="350" text-anchor="middle" fill="#333" font-size="11">¿Validaciones OK?</text>
+
+                            <!-- Flecha SI -->
+                            <line x1="300" y1="370" x2="300" y2="400" stroke="#27ae60" stroke-width="2" marker-end="url(#arrowhead)" />
+                            <text x="320" y="385" fill="#27ae60" font-size="10">SI</text>
+
+                            <!-- Paso 4 - SI -->
+                            <rect x="230" y="400" width="140" height="50" rx="5" ry="5" fill="#d4edda" stroke="#27ae60" stroke-width="2" />
+                            <text x="300" y="430" text-anchor="middle" fill="#333" font-size="11">4. Envío a SIRWEB</text>
+
+                            <!-- Flecha SI 2 -->
+                            <line x1="300" y1="450" x2="300" y2="470" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)" />
+
+                            <!-- Paso 5 - SI -->
+                            <rect x="210" y="470" width="180" height="50" rx="5" ry="5" fill="#f8f9fa" stroke="#3498db" stroke-width="2" />
+                            <text x="300" y="500" text-anchor="middle" fill="#333" font-size="11">5. Presentación resultados</text>
+
+                            <!-- Flecha NO -->
+                            <line x1="260" y1="345" x2="180" y2="300" stroke="#e74c3c" stroke-width="2" marker-end="url(#arrowhead)" />
+                            <text x="150" y="290" fill="#e74c3c" font-size="10">NO</text>
+
+                            <!-- Corrección errores -->
+                            <rect x="30" y="260" width="140" height="50" rx="5" ry="5" fill="#fff3cd" stroke="#ffc107" stroke-width="2" />
+                            <text x="100" y="290" text-anchor="middle" fill="#333" font-size="11">Corregir errores</text>
+
+                            <!-- Flecha retorno -->
+                            <line x1="170" y1="285" x2="190" y2="270" stroke="#e74c3c" stroke-width="2" marker-end="url(#arrowhead)" />
+                        </svg>
+
+                        <div style="margin-top: 1rem; text-align: center; color: #666;">
+                            <p><strong>Leyenda:</strong> 🟦 Procesos | 🔴 Decisiones | 🟢 Camino exitoso</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="diagrama-er">
+                    <h2>Diagrama Entidad-Relación Conceptual</h2>
+                    <div class="diagram-container">
+                        <div class="diagram-title">Estructura de Datos SIRWEB</div>
+                        
+                        <!-- Diagrama ER en Grid -->
+                        <div class="er-grid">
+                            <!-- Entidad COTIZACION -->
+                            <div class="er-card">
+                                <h4>📌 COTIZACION</h4>
+                                <div class="er-table-row"><span class="er-key">🔑 CD_CLASE_RIESGO (PK)</span></div>
+                                <div class="er-table-row">📄 CD_SUCURSAL</div>
+                                <div class="er-table-row">📄 TP_DOC_CONTRATANTE</div>
+                                <div class="er-table-row">📄 NU_DOC_CONTRATANTE</div>
+                                <div class="er-table-row">📄 CD_CANAL_VENTA</div>
+                                <div class="er-table-row">📄 CD_PLAN_PAGO</div>
+                            </div>
+
+                            <!-- Relación 1:N -->
+                            <div class="er-relationship-line">1 ═══════ N</div>
+
+                            <!-- Entidad COTIZACIONITEM -->
+                            <div class="er-card">
+                                <h4>📌 COTIZACIONITEM</h4>
+                                <div class="er-table-row"><span class="er-key">🔑 CD_CLASE_RIESGO (FK)</span></div>
+                                <div class="er-table-row"><span class="er-key">🔑 NU_ITEM (PK)</span></div>
+                                <div class="er-table-row">📄 FE_DESDE</div>
+                                <div class="er-table-row">📄 FE_HASTA</div>
+                                <div class="er-table-row">📄 CD_FORMA_PAGO</div>
+                                <div class="er-table-row">📄 CD_MONEDA</div>
+                            </div>
+
+                            <!-- Relación 1:N -->
+                            <div class="er-relationship-line">1 ═══════ N</div>
+
+                            <!-- Entidad COTIZACIONITEMMEDIADOR -->
+                            <div class="er-card">
+                                <h4>📌 COTIZACIONITEMMEDIADOR</h4>
+                                <div class="er-table-row"><span class="er-key">🔑 CD_CLASE_RIESGO (FK)</span></div>
+                                <div class="er-table-row"><span class="er-key">🔑 NU_ITEM (FK)</span></div>
+                                <div class="er-table-row"><span class="er-key">🔑 CD_PERSONA_MEDIADOR</span></div>
+                                <div class="er-table-row">📄 CD_REGION</div>
+                                <div class="er-table-row">📄 PO_PARTICIPACION</div>
+                            </div>
+                        </div>
+
+                        <!-- Segunda fila del diagrama -->
+                        <div class="er-grid" style="margin-top: 2rem;">
+                            <!-- Entidad COTIZACIONITEMBIEN -->
+                            <div class="er-card">
+                                <h4>📌 COTIZACIONITEMBIEN</h4>
+                                <div class="er-table-row"><span class="er-key">🔑 CD_CLASE_RIESGO (FK)</span></div>
+                                <div class="er-table-row"><span class="er-key">🔑 NU_ITEM (FK)</span></div>
+                                <div class="er-table-row"><span class="er-key">🔑 NU_BIEN (PK)</span></div>
+                                <div class="er-table-row">📄 TP_DOCUMENTO</div>
+                                <div class="er-table-row">📄 NU_DOCUMENTO</div>
+                                <div class="er-table-row">📄 NM_NOMBRES</div>
+                                <div class="er-table-row">📄 NM_APELLIDOS</div>
+                                <div class="er-table-row">📄 FE_NACIMIENTO</div>
+                                <div class="er-table-row">📄 CD_SEXO</div>
+                            </div>
+
+                            <!-- Relación 1:N -->
+                            <div class="er-relationship-line">1 ═══════ N</div>
+
+                            <!-- Entidad COTIZACIONITEMBIENDATO -->
+                            <div class="er-card">
+                                <h4>📌 COTIZACIONITEMBIENDATO</h4>
+                                <div class="er-table-row"><span class="er-key">🔑 CD_CLASE_RIESGO (FK)</span></div>
+                                <div class="er-table-row"><span class="er-key">🔑 NU_ITEM (FK)</span></div>
+                                <div class="er-table-row"><span class="er-key">🔑 NU_BIEN (FK)</span></div>
+                                <div class="er-table-row"><span class="er-key">🔑 CD_DATO (PK)</span></div>
+                                <div class="er-table-row">📄 VA_DATO</div>
+                            </div>
+                        </div>
+
+                        <!-- Tercera fila -->
+                        <div class="er-grid" style="margin-top: 2rem;">
+                            <!-- Entidad COTIZACIONITEMBIENGARANT -->
+                            <div class="er-card">
+                                <h4>📌 COTIZACIONITEMBIENGARANT</h4>
+                                <div class="er-table-row"><span class="er-key">🔑 CD_CLASE_RIESGO (FK)</span></div>
+                                <div class="er-table-row"><span class="er-key">🔑 NU_ITEM (FK)</span></div>
+                                <div class="er-table-row"><span class="er-key">🔑 NU_BIEN (FK)</span></div>
+                                <div class="er-table-row"><span class="er-key">🔑 CD_GARANTIA (PK)</span></div>
+                                <div class="er-table-row">📄 PRIMA_NETA</div>
+                                <div class="er-table-row">📄 PRIMA_BRUTA</div>
+                                <div class="er-table-row">📄 PO_COMISION</div>
+                            </div>
+
+                            <!-- Relación 1:N -->
+                            <div class="er-relationship-line">1 ═══════ N</div>
+
+                            <!-- Entidad COTIZACIONITEMBIENGARREASEGURO -->
+                            <div class="er-card">
+                                <h4>📌 COTIZACIONITEMBIENGARREASEGURO</h4>
+                                <div class="er-table-row"><span class="er-key">🔑 CD_CLASE_RIESGO (FK)</span></div>
+                                <div class="er-table-row"><span class="er-key">🔑 NU_ITEM (FK)</span></div>
+                                <div class="er-table-row"><span class="er-key">🔑 NU_BIEN (FK)</span></div>
+                                <div class="er-table-row"><span class="er-key">🔑 CD_GARANTIA (FK)</span></div>
+                                <div class="er-table-row"><span class="er-key">🔑 CD_CONTRATO_REASEGURO</span></div>
+                                <div class="er-table-row">📄 PO_CESION</div>
+                                <div class="er-table-row">📄 PRIMA_CESION</div>
+                            </div>
+                        </div>
+
+                        <!-- Tablas de configuración -->
+                        <div class="er-grid" style="margin-top: 2rem;">
+                            <div class="er-card">
+                                <h4>📌 PARAMETROS_PRODUCTO</h4>
+                                <div class="er-table-row"><span class="er-key">🔑 CD_AREA</span></div>
+                                <div class="er-table-row"><span class="er-key">🔑 CD_PRODUCTO</span></div>
+                                <div class="er-table-row"><span class="er-key">🔑 CD_DATO</span></div>
+                                <div class="er-table-row">📄 DE_DATO</div>
+                                <div class="er-table-row">📄 TP_DATO</div>
+                                <div class="er-table-row">📄 IN_OBLIGATORIO</div>
+                            </div>
+
+                            <div class="er-card">
+                                <h4>📌 OPCIONES_DATO</h4>
+                                <div class="er-table-row"><span class="er-key">🔑 CD_DATO (FK)</span></div>
+                                <div class="er-table-row"><span class="er-key">🔑 VA_OPCION</span></div>
+                                <div class="er-table-row">📄 DE_OPCION</div>
+                                <div class="er-table-row">📄 NU_ORDEN</div>
+                                <div class="er-table-row">📄 IN_ACTIVO</div>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 1rem; padding: 1rem; background: #f8f9fa; border-radius: 4px;">
+                            <p style="text-align: center; margin: 0;">
+                                <span class="er-key">🔑 PK = Primary Key</span> | 
+                                <span class="er-key">🔑 FK = Foreign Key</span> |
+                                <span>📄 = Atributo</span> |
+                                <span class="er-relationship">═══ = Relación 1:N</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="diagrama-er-detallado">
+                    <h2>Diagrama Entidad-Relación Detallado</h2>
+                    <div class="diagram-container">
+                        <div class="diagram-title">Modelo de Datos Completo con Relaciones</div>
+                        
+                        <div style="font-family: 'Courier New', monospace; line-height: 2; overflow-x: auto; white-space: nowrap; padding: 1rem;">
+                            <pre style="margin: 0;">
+┌─────────────────────────────────────────────────────────────────────┐
+│                           COTIZACION                                 │
+│   ┌─────────────────────────────────────────────────────────────┐   │
+│   │ CD_CLASE_RIESGO (PK)                                        │   │
+│   │ CD_SUCURSAL                                                 │   │
+│   │ TP_DOC_CONTRATANTE                                          │   │
+│   │ NU_DOC_CONTRATANTE                                          │   │
+│   │ CD_CANAL_VENTA                                              │   │
+│   │ CD_PLAN_PAGO                                                │   │
+│   └─────────────────────────────┬───────────────────────────────┘   │
+│                                  │ 1                                 │
+│                                  │                                   │
+│                                  │ N                                 │
+│   ┌─────────────────────────────▼───────────────────────────────┐   │
+│   │                      COTIZACIONITEM                          │   │
+│   │   ┌─────────────────────────────────────────────────────┐   │   │
+│   │   │ CD_CLASE_RIESGO (FK)                                │   │   │
+│   │   │ NU_ITEM (PK)                                        │   │   │
+│   │   │ FE_DESDE                                            │   │   │
+│   │   │ FE_HASTA                                            │   │   │
+│   │   │ CD_FORMA_PAGO                                       │   │   │
+│   │   └─────────────────────────────┬───────────────────────┘   │   │
+│   │                                  │ 1                         │   │
+│   │                                  │                           │   │
+│   │                                  │ N                         │   │
+│   │   ┌─────────────────────────────▼───────────────────────┐   │   │
+│   │   │                COTIZACIONITEMBIEN                    │   │   │
+│   │   │   ┌─────────────────────────────────────────────┐   │   │   │
+│   │   │   │ CD_CLASE_RIESGO (FK)                        │   │   │   │
+│   │   │   │ NU_ITEM (FK)                                │   │   │   │
+│   │   │   │ NU_BIEN (PK)                                │   │   │   │
+│   │   │   │ TP_DOCUMENTO                                │   │   │   │
+│   │   │   │ NU_DOCUMENTO                                │   │   │   │
+│   │   │   │ NM_NOMBRES                                  │   │   │   │
+│   │   │   │ NM_APELLIDOS                                │   │   │   │
+│   │   │   │ FE_NACIMIENTO                               │   │   │   │
+│   │   │   │ CD_SEXO                                     │   │   │   │
+│   │   │   └─────────────────────────────┬───────────────┘   │   │   │
+│   │   │                                  │ 1                 │   │   │
+│   │   │                                  │                   │   │   │
+│   │   │                                  │ N                 │   │   │
+│   │   │   ┌─────────────────────────────▼───────────────┐   │   │   │
+│   │   │   │         COTIZACIONITEMBIENDATO              │   │   │   │
+│   │   │   │   ┌─────────────────────────────────────┐   │   │   │   │
+│   │   │   │   │ CD_CLASE_RIESGO (FK)                │   │   │   │   │
+│   │   │   │   │ NU_ITEM (FK)                        │   │   │   │   │
+│   │   │   │   │ NU_BIEN (FK)                        │   │   │   │   │
+│   │   │   │   │ CD_DATO (PK)                        │   │   │   │   │
+│   │   │   │   │ VA_DATO                              │   │   │   │   │
+│   │   │   │   └─────────────────────────────────────┘   │   │   │   │
+│   │   │   └─────────────────────────────────────────────┘   │   │   │
+│   │   └─────────────────────────────────────────────────────┘   │   │
+│   └─────────────────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│                    TABLAS DE CONFIGURACIÓN                          │
+│                                                                     │
+│   PARAMETROS_PRODUCTO          OPCIONES_DATO                        │
+│   ┌─────────────────────┐      ┌─────────────────────┐              │
+│   │ CD_AREA (PK)        │      │ CD_DATO (FK)        │              │
+│   │ CD_PRODUCTO (PK)    │─────▶│ VA_OPCION (PK)      │              │
+│   │ CD_DATO (PK)        │      │ DE_OPCION           │              │
+│   │ DE_DATO             │      │ NU_ORDEN            │              │
+│   │ TP_DATO             │      │ IN_ACTIVO           │              │
+│   │ IN_OBLIGATORIO      │      └─────────────────────┘              │
+│   └─────────────────────┘                                           │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘
+
+                            RELACIONES:
+                            ─────────────────
+                            1 : N  (Uno a Muchos)
+                            ─────────────────
+</pre>
+                        </div>
+
+                        <div style="margin-top: 1rem; padding: 1rem; background: #f8f9fa; border-radius: 4px;">
+                            <p style="text-align: center; margin: 0;">
+                                <strong>Leyenda:</strong> 
+                                <span style="color: #3498db;">PK = Primary Key</span> | 
+                                <span style="color: #e74c3c;">FK = Foreign Key</span> |
+                                <span>→ Relación 1:N</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resumen de Relaciones -->
+                <div class="info-box">
+                    <h3>Resumen de Relaciones</h3>
+                    <ul>
+                        <li><strong>1 COTIZACION</strong> → N COTIZACIONITEM</li>
+                        <li><strong>1 COTIZACIONITEM</strong> → N COTIZACIONITEMMEDIADOR</li>
+                        <li><strong>1 COTIZACIONITEM</strong> → N COTIZACIONITEMBIEN</li>
+                        <li><strong>1 COTIZACIONITEMBIEN</strong> → N COTIZACIONITEMBIENDATO</li>
+                        <li><strong>1 COTIZACIONITEMBIEN</strong> → N COTIZACIONITEMBIENGARANT</li>
+                        <li><strong>1 COTIZACIONITEMBIENGARANT</strong> → N COTIZACIONITEMBIENGARREASEGURO</li>
+                        <li><strong>1 PARAMETROS_PRODUCTO</strong> → N OPCIONES_DATO</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- CONFIGURACIÓN DE PARÁMETROS -->
+            <section id="configuracion" class="section">
+                <h1>5. CONFIGURACIÓN DE PARÁMETROS</h1>
+
+                <div id="tablas">
+                    <h2>5.1 Tablas de Configuración en SIRWEB</h2>
+
+                    <h3>PARAMETROS_PRODUCTO</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr><th>Columna</th><th>Tipo</th><th>Descripción</th><th>Ejemplo</th><th>Obligatorio</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>CD_AREA</td><td>VARCHAR(10)</td><td>Área del producto</td><td>FUN</td><td>Sí</td></tr>
+                                <tr><td>CD_PRODUCTO</td><td>VARCHAR(10)</td><td>Producto específico</td><td>INDIVIDUAL</td><td>Sí</td></tr>
+                                <tr><td>CD_DATO</td><td>VARCHAR(50)</td><td>Código del parámetro</td><td>TIPO_POLIZA</td><td>Sí</td></tr>
+                                <tr><td>DE_DATO</td><td>VARCHAR(100)</td><td>Descripción</td><td>Tipo de Póliza</td><td>Sí</td></tr>
+                                <tr><td>TP_DATO</td><td>VARCHAR(20)</td><td>Tipo de dato</td><td>LISTA</td><td>Sí</td></tr>
+                                <tr><td>IN_OBLIGATORIO</td><td>CHAR(1)</td><td>Obligatorio</td><td>S</td><td>Sí</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>OPCIONES_DATO</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr><th>Columna</th><th>Tipo</th><th>Descripción</th><th>Ejemplo</th><th>Obligatorio</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>CD_DATO</td><td>VARCHAR(50)</td><td>Parámetro padre</td><td>PLAN_ASEGURADO</td><td>Sí</td></tr>
+                                <tr><td>VA_OPCION</td><td>VARCHAR(100)</td><td>Valor interno</td><td>PLATA</td><td>Sí</td></tr>
+                                <tr><td>DE_OPCION</td><td>VARCHAR(200)</td><td>Descripción mostrada</td><td>Plan Plata</td><td>Sí</td></tr>
+                                <tr><td>NU_ORDEN</td><td>INT</td><td>Orden en lista</td><td>1</td><td>No</td></tr>
+                                <tr><td>IN_ACTIVO</td><td>CHAR(1)</td><td>Activo</td><td>S</td><td>No</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="ejemplo-sql">
+                    <h2>5.2 Ejemplo de Configuración</h2>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copiar</button>
+                        <pre><span class="comment">-- Configurar Plan Asegurado</span>
+<span class="keyword">INSERT INTO</span> PARAMETROS_PRODUCTO <span class="keyword">VALUES</span> 
+(<span class="string">'FUN'</span>, <span class="string">'INDIVIDUAL'</span>, <span class="string">'PLAN_ASEGURADO'</span>, <span class="string">'Plan Asegurado'</span>, <span class="string">'LISTA'</span>, <span class="string">'S'</span>);
+
+<span class="keyword">INSERT INTO</span> OPCIONES_DATO <span class="keyword">VALUES</span> 
+(<span class="keyword">NULL</span>, <span class="string">'FUN'</span>, <span class="string">'INDIVIDUAL'</span>, <span class="string">'PLAN_ASEGURADO'</span>, <span class="string">'PLATA'</span>, <span class="string">'Plan Plata'</span>, 1, <span class="string">'S'</span>),
+(<span class="keyword">NULL</span>, <span class="string">'FUN'</span>, <span class="string">'INDIVIDUAL'</span>, <span class="string">'PLAN_ASEGURADO'</span>, <span class="string">'PLATINUM'</span>, <span class="string">'Plan Platinum'</span>, 2, <span class="string">'S'</span>),
+(<span class="keyword">NULL</span>, <span class="string">'FUN'</span>, <span class="string">'INDIVIDUAL'</span>, <span class="string">'PLAN_ASEGURADO'</span>, <span class="string">'DIAMANTE'</span>, <span class="string">'Plan Diamante'</span>, 3, <span class="string">'S'</span>);</pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VALIDACIONES Y RESTRICCIONES -->
+            <section id="validaciones" class="section">
+                <h1>6. VALIDACIONES Y RESTRICCIONES</h1>
+
+                <div id="validaciones-cruzadas">
+                    <h2>6.1 Validaciones Cruzadas</h2>
+
+                    <h3>1. Tipo de Póliza vs. Plan de Servicios</h3>
+                    <div class="info-box">
+                        <pre>SI Tipo de Póliza = "FAMILIAR"
+  ENTONCES Plan de Servicios NO puede ser "INTEGRAL"
+  Y Pago de Prima puede ser "Por grupo"
+SINO
+  Plan de Servicios puede ser "INTEGRAL" o "ESCOGER"
+  Y Pago de Prima = "A titular"</pre>
+                    </div>
+
+                    <h3>2. Plan Integral vs. Servicios Individuales</h3>
+                    <div class="info-box">
+                        <pre>SI Plan de Servicios = "INTEGRAL"
+  ENTONCES los 6 servicios integrales se seleccionan automáticamente
+  Y no pueden deseleccionarse individualmente
+  SI se deselecciona alguno:
+    Plan de Servicios cambia automáticamente a "ESCOGER"
+    Se pierde el descuento del 15%</pre>
+                    </div>
+
+                    <h3>3. Sponsor vs. Emisor</h3>
+                    <div class="info-box">
+                        <pre>PARA TODO Sponsor seleccionado
+  Emisor = "No aplica"</pre>
+                    </div>
+                </div>
+
+                <div id="validaciones-edad">
+                    <h2>6.2 Validaciones de Edad</h2>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr><th>Rol</th><th>Rango de Edad</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Titular</td><td>18-75 años</td></tr>
+                                <tr><td>Cónyuge/Padres</td><td>Hasta 74 años</td></tr>
+                                <tr><td>Hijos</td><td>Hasta 25 años</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CÁLCULO DE PRIMAS -->
+            <section id="calculo-primas" class="section">
+                <h1>7. CÁLCULO DE PRIMAS</h1>
+
+                <div id="formulas">
+                    <h2>7.1 Fórmulas de Cálculo</h2>
+
+                    <h3>Prima Funeraria Base</h3>
+                    <div class="info-box">
+                        <p style="font-size: 1.2rem; font-weight: bold;">Prima Base = Suma Asegurada × Tarifa por Edad × Factor Género</p>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr><th>Plan</th><th>Suma Asegurada</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Plan Plata</td><td>$1,000</td></tr>
+                                <tr><td>Plan Platinum</td><td>$2,000</td></tr>
+                                <tr><td>Plan Diamante</td><td>$3,000</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>Servicios Médicos</h3>
+                    <div class="info-box">
+                        <p style="font-size: 1.1rem;">
+                            Si Plan = "INTEGRAL":<br>
+                            <strong>Prima Servicios = Σ(Prima individual servicio integral) × 0.85</strong><br><br>
+                            Si Plan = "ESCOGER":<br>
+                            <strong>Prima Servicios = Σ(Prima servicios seleccionados)</strong>
+                        </p>
+                    </div>
+
+                    <h3>Prima Total</h3>
+                    <div class="info-box">
+                        <p style="font-size: 1.2rem; font-weight: bold;">Prima Total = Prima Funeraria Base + Prima Servicios Médicos + Asistencia Médica</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- INTEGRACIÓN CON SIRWEB -->
+            <section id="integracion" class="section">
+                <h1>8. INTEGRACIÓN CON SIRWEB</h1>
+
+                <div id="tablas-sirweb">
+                    <h2>8.1 Estructura de Tablas de Cotización</h2>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr><th>Nivel</th><th>Tabla</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1</td><td>COTIZACION (cabecera)</td></tr>
+                                <tr><td>2</td><td>COTIZACIONITEM (producto)</td></tr>
+                                <tr><td>3</td><td>COTIZACIONITEMBIEN (asegurado)</td></tr>
+                                <tr><td>4</td><td>COTIZACIONITEMBIENDATO (parámetros)</td></tr>
+                                <tr><td>5</td><td>COTIZACIONITEMBIENGARANT (coberturas)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="insercion">
+                    <h2>8.2 Ejemplo de Inserción</h2>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copiar</button>
+                        <pre><span class="comment">-- 1. Crear cotización</span>
+<span class="keyword">INSERT INTO</span> COTIZACION (CD_CLASE_RIESGO, CD_SUCURSAL, ...)
+<span class="keyword">VALUES</span> (<span class="string">'COT-001'</span>, <span class="string">'CARACAS'</span>, ...);
+
+<span class="comment">-- 2. Agregar item</span>
+<span class="keyword">INSERT INTO</span> COTIZACIONITEM (CD_CLASE_RIESGO, NU_ITEM, ...)
+<span class="keyword">VALUES</span> (<span class="string">'COT-001'</span>, 1, ...);
+
+<span class="comment">-- 3. Agregar asegurado</span>
+<span class="keyword">INSERT INTO</span> COTIZACIONITEMBIEN (CD_CLASE_RIESGO, NU_ITEM, NU_BIEN, ...)
+<span class="keyword">VALUES</span> (<span class="string">'COT-001'</span>, 1, 1, ...);
+
+<span class="comment">-- 4. Almacenar parámetros</span>
+<span class="keyword">INSERT INTO</span> COTIZACIONITEMBIENDATO (CD_CLASE_RIESGO, NU_ITEM, NU_BIEN, CD_DATO, VA_DATO)
+<span class="keyword">VALUES</span> 
+(<span class="string">'COT-001'</span>, 1, 1, <span class="string">'TIPO_POLIZA'</span>, <span class="string">'SOLO'</span>),
+(<span class="string">'COT-001'</span>, 1, 1, <span class="string">'PLAN_ASEGURADO'</span>, <span class="string">'PLATA'</span>),
+(<span class="string">'COT-001'</span>, 1, 1, <span class="string">'PLAN_SERVICIOS'</span>, <span class="string">'INTEGRAL'</span>);</pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROCESO DE COTIZACIÓN -->
+            <section id="proceso" class="section">
+                <h1>9. PROCESO DE COTIZACIÓN</h1>
+
+                <div class="info-box">
+                    <h3>Paso a Paso</h3>
+                    <ol>
+                        <li><strong>Inicio de Cotización:</strong> Usuario accede a la web, sistema carga parámetros</li>
+                        <li><strong>Ingreso de Datos:</strong> Datos personales, tipo póliza, plan, servicios, proveedores</li>
+                        <li><strong>Validaciones en Tiempo Real:</strong> Edades, consistencia entre campos</li>
+                        <li><strong>Envío a SIRWEB:</strong> Transformación, inserción, cálculo de primas</li>
+                        <li><strong>Presentación de Resultados:</strong> Resumen, prima total, desglose</li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- ANEXOS -->
+            <section id="anexos" class="section">
+                <h1>10. ANEXOS</h1>
+
+                <div id="codigos-servicios">
+                    <h2>A. Códigos de Servicios y Outputs</h2>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr><th>Servicio</th><th>Código</th><th>Output Servicio</th><th>Output Proveedor</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Oftalmología</td><td>OFTA</td><td>OUT_SERV_OFTA</td><td>OUT_SERV_OFTA_PROV</td></tr>
+                                <tr><td>Dermatología</td><td>DERM</td><td>OUT_SERV_DERM</td><td>OUT_SERV_DERM_PROV</td></tr>
+                                <tr><td>Odontología</td><td>ODON</td><td>OUT_SERV_ODON</td><td>OUT_SERV_ODON_PROV</td></tr>
+                                <tr><td>Nutrición</td><td>NUTR</td><td>OUT_SERV_NUTR</td><td>OUT_SERV_NUTR_PROV</td></tr>
+                                <tr><td>Psicología</td><td>PSIC</td><td>OUT_SERV_PSIC</td><td>OUT_SERV_PSIC_PROV</td></tr>
+                                <tr><td>Fisioterapia</td><td>FISI</td><td>OUT_SERV_FISI</td><td>OUT_SERV_FISI_PROV</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="valores-default">
+                    <h2>B. Valores por Defecto del Sistema</h2>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr><th>Parámetro</th><th>Valor</th><th>Descripción</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Moneda</td><td>USD</td><td>Dólar americano</td></tr>
+                                <tr><td>Canal de Negocios</td><td>Habilitadores</td><td>Canal comercial</td></tr>
+                                <tr><td>Plazos de espera</td><td>SI</td><td>Aplica plazos</td></tr>
+                                <tr><td>Emisor</td><td>No aplica</td><td>Relacionado con sponsor</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="errores">
+                    <h2>C. Mensajes de Error Comunes</h2>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr><th>Código</th><th>Mensaje</th><th>Solución</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>ERR-001</td><td>Tipo de póliza incompatible con servicio integral</td><td>Cambiar a póliza individual o deseleccionar integral</td></tr>
+                                <tr><td>ERR-002</td><td>Edad fuera de rango para tipo de póliza</td><td>Verificar edad del asegurado</td></tr>
+                                <tr><td>ERR-003</td><td>Servicio integral requiere todos los 6 servicios</td><td>Seleccionar todos o cambiar a "Escoger mi servicio"</td></tr>
+                                <tr><td>ERR-004</td><td>Proveedor no disponible para este servicio</td><td>Seleccionar otro proveedor de la lista</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="checklist">
+                    <h2>D. Checklist de Implementación</h2>
+
+                    <h3>Para Configuradores SIRWEB:</h3>
+                    <ul class="checklist">
+                        <li>Configurar parámetros del producto en PARAMETROS_PRODUCTO</li>
+                        <li>Definir opciones en OPCIONES_DATO</li>
+                        <li>Establecer mapeos en MAPEO_INPUT_OUTPUT</li>
+                        <li>Configurar tarifas en TARIFAS_PRODUCTO</li>
+                        <li>Definir fórmulas de cálculo</li>
+                    </ul>
+
+                    <h3>Para Desarrolladores Web:</h3>
+                    <ul class="checklist">
+                        <li>Implementar formulario con validaciones</li>
+                        <li>Integrar consumo de parámetros desde SIRWEB</li>
+                        <li>Implementar transformación de outputs</li>
+                        <li>Desarrollar interfaz de resultados</li>
+                        <li>Configurar comunicación API</li>
+                    </ul>
+
+                    <h3>Para Testing:</h3>
+                    <ul class="checklist">
+                        <li>Validar todos los flujos de cotización</li>
+                        <li>Verificar transformaciones input/output</li>
+                        <li>Testear casos límite y validaciones</li>
+                        <li>Verificar cálculo de primas</li>
+                        <li>Validar integración SIRWEB-Web</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Pie de página -->
+            <footer style="margin-top: 3rem; padding: 2rem 0; border-top: 1px solid #dee2e6; text-align: center; color: #6c757d;">
+                <p>Manual del Producto - Seguro Funerario con Coberturas Médicas</p>
+                <p>Versión 1.0 | Febrero 2026</p>
+                <p>© 2026 - Todos los derechos reservados</p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // Toggle sidebar en móvil
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+
+        function closeSidebar() {
+            if (window.innerWidth <= 768) {
+                document.getElementById('sidebar').classList.remove('active');
+            }
+        }
+
+        // Smooth scroll para enlaces internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Copiar código al portapapeles
+        function copyToClipboard(button) {
+            const codeBlock = button.nextElementSibling;
+            const text = codeBlock.textContent;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = button.textContent;
+                button.textContent = '✅ Copiado!';
+                setTimeout(() => {
+                    button.textContent = originalText;
+                }, 2000);
+            }).catch(err => {
+                console.error('Error al copiar:', err);
+                button.textContent = '❌ Error';
+                setTimeout(() => {
+                    button.textContent = '📋 Copiar';
+                }, 2000);
+            });
+        }
+
+        // Marcar enlace activo en el índice
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('.section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Cerrar sidebar al hacer clic fuera en móvil
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth <= 768) {
+                const sidebar = document.getElementById('sidebar');
+                const toggle = document.querySelector('.mobile-index-toggle');
+                
+                if (!sidebar.contains(e.target) && !toggle.contains(e.target)) {
+                    sidebar.classList.remove('active');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
